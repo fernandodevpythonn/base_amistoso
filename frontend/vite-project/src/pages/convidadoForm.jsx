@@ -4,10 +4,10 @@ import { API } from "../service/api";
 
 
 export default function convidadoForm(){
-    const navigate = useNavigate();
-    const {id} = useParams();
+    const navigate = useNavigate()
+    const {id} = useParams()
 
-    const [Form, setForm] = useState({
+    const [Form, defForm] = useState({
         nome: "",
         cpf: "",
         telefone: "",
@@ -21,7 +21,7 @@ export default function convidadoForm(){
 
     async function carregarconvidado(){
         try{
-            const res = await API.Convidado.get(`/convidados/${id}`);
+            const res = await API.Convidado.get(`/convidados/${id}`)
             defForm(res.data);
         } catch (err) {
             console.log(err);
@@ -46,8 +46,9 @@ export default function convidadoForm(){
     async function handleSubmit(){
         try{
             if (!validateForm()) return;
-            if (id){
-                await API.Convidado.put(`convidados/${id}`, Form);
+
+            if(id){
+                await API.Convidado.put(`/convidados/${id}`, Form);
             }else{
                 await API.Convidado.post("/convidados", Form);
             }
@@ -57,14 +58,13 @@ export default function convidadoForm(){
             alert("erro ao salvar o convidado")
         }
     }
+
     return (
         <div className="form-convidado">
           <label>Nome:</label>
           <input
             value={Form.nome}
-            onChange={(e)=>
-                defForm({ ...Form, nome: e.target.value})
-            }
+            onChange={(e)=> defForm({ ...Form, nome: e.target.value})}
           />
           <label>cpf:</label>
           <input
@@ -88,6 +88,9 @@ export default function convidadoForm(){
           value={Form.data}
           onChange={(e)=> defForm({ ...Form, data: e.target.value})}
           />
+          <button onClick={handleSubmit}>
+             {id ? "atualizar" : "criar"}
+          </button>
         </div>
     );
 }

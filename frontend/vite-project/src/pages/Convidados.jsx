@@ -56,6 +56,7 @@ export default function Convidados(){
              </div>
           
            <p className="texto-convidado">{g.email}</p>
+           <p className="texto-convidado-data">{g.data}</p>
            <button onClick={()=>
             navigate(`/convidados/edit/${g.idconvidado}`)
            }>

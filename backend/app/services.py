@@ -37,9 +37,23 @@ def criar_convidado(dados):
 def atualizar_convidado(idconvidado,dados):
     conexao = get_connection()
     cursor = conexao.cursor()
-    clausula = ", ".join(f"{k}=%s" for k in dados.keys())
-    query = f"UPDATE convidado SET {clausula} WHERE idconvidado=%s"
-    cursor.execute(query, list(dados.values())+[idconvidado])
+    query = """
+       UPDATE convidado
+        SET nome=%s,
+           cpf=%s,
+           telefone=%s,
+           email=%s,
+           data=%s
+        WHERE idconvidado=%s
+    """
+    cursor.execute(query, (
+        dados["nome"],
+        dados["cpf"],
+        dados["telefone"],
+        dados["email"],
+        dados["data"],
+        idconvidado
+    ))
     conexao.commit()
     cursor.close()
     conexao.close()

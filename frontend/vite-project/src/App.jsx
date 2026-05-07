@@ -1,7 +1,7 @@
 import {BrowserRouter, Routes, Route, Navigate} from "react-router-dom";
 
 import Convidados from "./pages/Convidados";
-import ConvidadoForm from "./pages/ConvidadoForm";
+import ConvidadoForm from "./pages/convidadoForm";
 
 function App(){
   return (
