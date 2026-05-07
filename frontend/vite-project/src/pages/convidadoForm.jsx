@@ -2,7 +2,6 @@ import { useEffect,useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { API } from "../service/api";
 
-import "./ConvidadosForm.css";
 
 export default function convidadoForm(){
     const navigate = useNavigate();
@@ -64,18 +63,31 @@ export default function convidadoForm(){
           <input
             value={Form.nome}
             onChange={(e)=>
-                defForm({ ...Form, numero_mesa: e.target.value})
+                defForm({ ...Form, nome: e.target.value})
             }
           />
-          <label>tipo de convidado:</label>
-          <select
-            value={Form.tipo_convidado}
-            onChange={(e)=>
-                def
-            }
-          >
-
-          </select>
+          <label>cpf:</label>
+          <input
+          value={Form.cpf}
+          onChange={(e)=>
+            defForm({ ...Form, cpf: e.target.value})
+          }
+          />
+          <label>email:</label>
+          <input
+          value={Form.email}
+          onChange={(e)=> defForm({ ...Form, email: e.target.value})}
+          />
+          <label>telefone:</label>
+          <input
+          value={Form.telefone}
+          onChange={(e)=> defForm({ ...Form, telefone: e.target.value})}
+          />
+          <label>data:</label>
+          <input
+          value={Form.data}
+          onChange={(e)=> defForm({ ...Form, data: e.target.value})}
+          />
         </div>
-    )
+    );
 }
